@@ -1,0 +1,14 @@
+#!/bin/bash
+# Netcat-style pastebin wrapper
+# Usage: echo "text" | fiche
+#        cat file.txt | fiche
+
+# Configuration
+DOMAIN="${1:-https://fc.thekvhkc.xyz}"
+PORT="${2:-9999}"
+
+# Start a socat listener on port 9999 that proxies to HTTP
+# This allows "echo text | nc localhost 9999" to work
+
+# Read from stdin and send to HTTP endpoint
+curl -s -X POST --data-binary @- "${DOMAIN}/upload" 2>/dev/null
